@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.torchclient.game"
+    package="io.github.nicsonbox.luciernaga"
     android:versionCode="15"
     android:versionName="0.1.15">
 
@@ -18,7 +18,7 @@
         android:required="true" />
 
     <application
-        android:label="Torch Client"
+        android:label="Luciérnaga"
         android:icon="@mipmap/ic_launcher"
         android:enableOnBackInvokedCallback="false"
         android:allowNativeHeapPointerTagging="false"
@@ -50,21 +50,21 @@
         </activity>
 
         <activity
-            android:name=".FilePicker"
+            android:name="com.torchclient.game.FilePicker"
             android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
             android:exported="false"
             android:excludeFromRecents="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|navigation|uiMode|density|touchscreen" />
 
         <service
-            android:name=".ConnectionService"
+            android:name="com.torchclient.game.ConnectionService"
             android:exported="false"
             android:stopWithTask="true"
             android:foregroundServiceType="specialUse" />
 
         <provider
-            android:name=".GameFiles"
-            android:authorities="com.torchclient.game.documents"
+            android:name="com.torchclient.game.GameFiles"
+            android:authorities="io.github.nicsonbox.luciernaga.documents"
             android:exported="true"
             android:grantUriPermissions="true"
             android:permission="android.permission.MANAGE_DOCUMENTS"

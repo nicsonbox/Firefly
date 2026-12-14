@@ -360,7 +360,7 @@ public final class CrashReport extends Activity {
             version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (Throwable ignored) {
         }
-        out.append("Torch Client ").append(version).append('\n');
+        out.append("Luciérnaga ").append(version).append('\n');
         out.append("Device: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n');
         out.append("Android: ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
         out.append("ABI: ").append(Build.SUPPORTED_ABIS.length > 0 ? Build.SUPPORTED_ABIS[0] : "?").append('\n');
@@ -422,7 +422,7 @@ public final class CrashReport extends Activity {
         });
 
         TextView title = new TextView(this);
-        title.setText("Torch Client hit an error last time");
+        title.setText("Luciérnaga hit an error last time");
         title.setTextColor(Color.WHITE);
         title.setTextSize(20);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -473,12 +473,12 @@ public final class CrashReport extends Activity {
         buttons.setPadding(0, pad / 2, 0, 0);
         buttons.addView(button("Copy", v -> {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            cm.setPrimaryClip(ClipData.newPlainText("Torch Client crash report", report));
+            cm.setPrimaryClip(ClipData.newPlainText("Luciérnaga crash report", report));
             Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show();
         }));
         buttons.addView(button("Report", v -> {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            cm.setPrimaryClip(ClipData.newPlainText("Torch Client crash report", report));
+            cm.setPrimaryClip(ClipData.newPlainText("Luciérnaga crash report", report));
             String url = issueUrl(report);
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
@@ -490,7 +490,7 @@ public final class CrashReport extends Activity {
         buttons.addView(button("Share", v -> {
             Intent send = new Intent(Intent.ACTION_SEND);
             send.setType("text/plain");
-            send.putExtra(Intent.EXTRA_SUBJECT, "Torch Client crash report");
+            send.putExtra(Intent.EXTRA_SUBJECT, "Luciérnaga crash report");
             send.putExtra(Intent.EXTRA_TEXT, report);
             startActivity(Intent.createChooser(send, "Share crash report"));
         }));
