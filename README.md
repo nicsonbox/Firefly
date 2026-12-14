@@ -1,11 +1,11 @@
-# Torch Client
+# luciernaga-client
 
-[Torch](https://torchclient.com) is a Minecraft client rebuilt from the ground up in Rust. No JVM, a third of the memory, and twice the frame performance of the vanilla Java client.
+[Luciérnaga](https://torchclient.com) is a Minecraft client rebuilt from the ground up in Rust. No JVM, a third of the memory, and twice the frame performance of the vanilla Java client.
 
 **Supported versions:** `26.2`, `26.1.1`, and `1.21.11`. One build joins all of them; there is no separate install per version.
 
 > [!WARNING]
-> Torch is in early development. Some features are missing and things will break. [Report a bug or suggest a feature](https://github.com/torch-client/torch-client/issues/new/choose), or join [the Discord server](https://discord.gg/qqXSHEYXaq) or the [Matrix community](https://matrix.to/#/#torch-client:matrix.org).
+> luciérnaga is in early development. Some features are missing and things will break. [Report a bug or suggest a feature](https://github.com/torch-client/torch-client/issues/new/choose), or join [the Discord server](https://discord.gg/qqXSHEYXaq) or the [Matrix community](https://matrix.to/#/#torch-client:matrix.org).
 
 
 <img width="960" height="526" alt="preview" src="https://github.com/user-attachments/assets/7139ff66-3257-4841-b810-75796659f7b3" />
@@ -19,7 +19,7 @@
 
 Measured on 26.1.1 at a 32 chunk render distance. Results vary by system.
 
-| | Torch | Java client |
+| | Luciérnaga| Java client |
 | --- | --- | --- |
 | Frame rate | 400 FPS | 180 FPS |
 | Memory usage | 700 MB | 2.3 GB |
@@ -27,17 +27,17 @@ Measured on 26.1.1 at a 32 chunk render distance. Results vary by system.
 
 ## Download
 
-Builds for Linux, Android and Windows are on the [releases page](https://github.com/torch-client/torch-client/releases).
+Builds for Linux, Android and Windows are on the [releases page]
 
-Torch for Android is available on F-Droid. (GitHub updates faster than F-Droid.)
+Luciérnaga for Android is available on F-Droid. (GitHub updates faster than F-Droid.)
 
 <a href="https://f-droid.org/packages/com.torchclient.game/"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80"></a>
 
 <details>
 <summary><strong>iOS user instructions</strong></summary>
 
-How to install Torch Client on iOS:
-1. Open Safari and go to [Torch Client](https://torchclient.com/playmobile) (this won't work inside in-app browsers like Discord or Reddit).
+How to install Luciérnaga Client on iOS:
+1. Open Safari and go to [Luciérnaga] (this won't work inside in-app browsers like Discord or Reddit).
 2. Tap the Share icon (the square with an arrow pointing up) at the bottom of the screen.
 3. Scroll down and tap Add to Home Screen.
 4. Tap Add in the top-right corner.
