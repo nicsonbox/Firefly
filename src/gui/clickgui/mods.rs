@@ -120,13 +120,13 @@ impl ClickGuiState {
             (tr!("clickgui.mods.reload"), Tone::Primary)
         };
         let explore = tr!("clickgui.mods.explore");
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(not(any(target_arch = "wasm32", target_os = "android")))]
         let buttons = [
             (reload, style, Act::Reload),
             (tr!("clickgui.mods.open_folder"), Tone::Plain, Act::Folder),
             (explore, Tone::Plain, Act::Explore),
         ];
-        #[cfg(target_arch = "wasm32")]
+        #[cfg(any(target_arch = "wasm32", target_os = "android"))]
         let buttons = [
             (reload, style, Act::Reload),
             (explore, Tone::Plain, Act::Explore),
@@ -156,7 +156,7 @@ impl ClickGuiState {
         if self.button(p, ui, ix + dw + 4.0, cy, nw, bh, new, Tone::Plain, active) {
             act = Some(Act::Author(None));
         }
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(not(any(target_arch = "wasm32", target_os = "android")))]
         let _ = self.button(
             p,
             ui,
@@ -168,7 +168,7 @@ impl ClickGuiState {
             Tone::Idle,
             active,
         );
-        #[cfg(target_arch = "wasm32")]
+        #[cfg(any(target_arch = "wasm32", target_os = "android"))]
         if self.button(
             p,
             ui,

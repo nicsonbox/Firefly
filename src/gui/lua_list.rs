@@ -264,6 +264,8 @@ fn draw_file(
     let dropped = crate::gui::drops::take(crate::gui::drops::Owner::LuaFile);
     #[cfg_attr(not(target_arch = "wasm32"), allow(unused_mut))]
     let mut file = (!dropped.is_empty()).then(|| read_dropped(&dropped));
+    #[cfg(target_os = "android")]
+    crate::platform::upload::discard(&dropped);
     #[cfg(target_arch = "wasm32")]
     {
         crate::platform::upload::discard(&dropped);
@@ -350,7 +352,7 @@ fn draw_file(
         tr!("lua_list.cancel"),
         Tone::Plain,
     );
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(any(target_arch = "wasm32", target_os = "android"))]
     if card_button(
         p,
         look,
@@ -365,7 +367,7 @@ fn draw_file(
     {
         crate::platform::upload::choose_mod_file(&ask.accept);
     }
-    #[cfg(not(target_arch = "wasm32"))]
+    #[cfg(not(any(target_arch = "wasm32", target_os = "android")))]
     let _ = cancel_w;
     if cancel {
         st.list = None;

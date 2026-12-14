@@ -9,6 +9,10 @@ pub(crate) enum Taker {
     Packs = 1,
     #[cfg_attr(not(singleplayer), allow(dead_code))]
     World = 2,
+    #[cfg_attr(not(lua_mods), allow(dead_code))]
+    Mods = 4,
+    #[cfg_attr(not(lua_mods), allow(dead_code))]
+    ModFile = 8,
 }
 
 static ACCEPTING: AtomicU8 = AtomicU8::new(0);
@@ -114,6 +118,30 @@ pub(crate) fn choose(taker: Taker) {
     let _ = std::fs::remove_dir_all(&dir);
     FOR.store(taker as u8, Ordering::Relaxed);
     if open(&dir, ZIP_TYPES) {
+        OUT.store(true, Ordering::Relaxed);
+    }
+}
+
+#[cfg(lua_mods)]
+pub(crate) fn choose_mods() {
+    choose_any(Taker::Mods);
+}
+
+#[cfg(lua_mods)]
+pub(crate) fn choose_mod_file(_accept: &[String]) {
+    choose_any(Taker::ModFile);
+}
+
+#[cfg(lua_mods)]
+fn choose_any(taker: Taker) {
+    if OUT.load(Ordering::Relaxed) {
+        return;
+    }
+    let dir = staging();
+    discard(&std::mem::take(&mut *ARRIVED.lock()));
+    let _ = std::fs::remove_dir_all(&dir);
+    FOR.store(taker as u8, Ordering::Relaxed);
+    if open(&dir, "*/*") {
         OUT.store(true, Ordering::Relaxed);
     }
 }

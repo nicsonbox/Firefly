@@ -98,7 +98,7 @@ pub(crate) fn collect_drops(
             }
         }
     }
-    #[cfg(all(target_arch = "wasm32", lua_mods))]
+    #[cfg(all(any(target_arch = "wasm32", target_os = "android"), lua_mods))]
     {
         use crate::platform::upload::{Taker, accept};
         accept(Taker::Mods, owner == Some(Owner::ModsTab));
@@ -112,7 +112,7 @@ pub(crate) fn collect_drops(
         crate::platform::upload::Taker::Packs,
         owner == Some(Owner::Packs),
     );
-    #[cfg(all(target_arch = "wasm32", lua_mods))]
+    #[cfg(all(any(target_arch = "wasm32", target_os = "android"), lua_mods))]
     {
         use crate::platform::upload::{self, Taker};
         let mut queue = QUEUE.lock().unwrap_or_else(PoisonError::into_inner);

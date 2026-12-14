@@ -25,8 +25,8 @@ import java.util.Locale;
 public final class GameFiles extends DocumentsProvider {
     static final String ROOT = "root";
     private static final List<String> SHOWN =
-            Arrays.asList("saves", "resourcepacks", "mods", "mod-data", "logs");
-    private static final List<String> WRITABLE = Arrays.asList("resourcepacks", "mods", "mod-data");
+            Arrays.asList("saves", "resourcepacks", "shaders", "mods", "mod-data", "logs");
+    private static final List<String> WRITABLE = Arrays.asList("resourcepacks", "shaders", "mods", "mod-data");
 
     private static final String[] ROOT_COLUMNS = {
         Root.COLUMN_ROOT_ID, Root.COLUMN_DOCUMENT_ID, Root.COLUMN_TITLE, Root.COLUMN_FLAGS,

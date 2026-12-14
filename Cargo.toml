@@ -402,6 +402,11 @@ features = ["multi_threaded", "android-native-activity"]
 version = "0.30"
 default-features = false
 
+[target.'cfg(target_os = "android")'.dependencies.mlua]
+version = "0.11"
+features = ["luau", "vendored", "send"]
+optional = true
+
 [target.'cfg(target_os = "android")'.dependencies.jni]
 version = "0.22"
 
